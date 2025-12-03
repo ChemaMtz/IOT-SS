@@ -1,0 +1,10 @@
+inicir mqtt
+mosquitto -v
+
+mosquitto_pub -d -t prueba -m "Hola Mosquitto"
+mosquitto_sub -d -t prueba
+
+mosquitto_pub -d -h 192.168.1.75 -t prueba -m "Hola"
+mosquitto_sub -h 192.168.1.75 -t prueba
+
+mosquitto_pub -d -h 192.168.1.75 -t prueba -m "Hola a todos"  

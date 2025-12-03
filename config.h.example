@@ -1,0 +1,91 @@
+/*
+ * ARCHIVO DE CONFIGURACIÓN - EJEMPLO
+ * 
+ * Instrucciones:
+ * 1. Copia este archivo y renómbralo a "config.h" (sin .example)
+ * 2. Completa tus credenciales WiFi y configuración MQTT
+ * 3. Ajusta las direcciones LoRa según tus dispositivos
+ * 4. NO subas el archivo config.h a Git (está en .gitignore)
+ */
+
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// ============================================================================
+// CONFIGURACIÓN WIFI
+// ============================================================================
+#define WIFI_SSID "TU_RED_WIFI"           // Nombre de tu red WiFi
+#define WIFI_PASSWORD "TU_CONTRASEÑA"     // Contraseña de tu red WiFi
+
+// ============================================================================
+// CONFIGURACIÓN MQTT
+// ============================================================================
+#define MQTT_SERVER "192.168.1.100"       // IP del servidor MQTT (broker)
+#define MQTT_PORT 1883                    // Puerto del servidor MQTT
+#define MQTT_USER ""                      // Usuario MQTT (dejar vacío si no requiere)
+#define MQTT_PASSWORD ""                  // Contraseña MQTT (dejar vacío si no requiere)
+#define MQTT_CLIENT_ID "Gateway_LoRa"     // ID único del cliente MQTT
+
+// ============================================================================
+// TÓPICOS MQTT POR DISPOSITIVO
+// ============================================================================
+#define MQTT_TOPIC_D1 "LoRa_D1/sensor"    // Tópico para dispositivo D1
+#define MQTT_TOPIC_D2 "LoRa_D2/sensor"    // Tópico para dispositivo D2
+#define MQTT_TOPIC_D3 "LoRa_D3/Composta"  // Tópico para dispositivo D3
+#define MQTT_TOPIC_D4 "LoRa_D4/Composta"  // Tópico para dispositivo D4
+#define MQTT_COMMAND_TOPIC "LoRa_D-/cambia" // Tópico para comandos
+
+// ============================================================================
+// CONFIGURACIÓN LoRa
+// ============================================================================
+#define LORA_BAND 915E6                   // Banda LoRa: 433E6, 868E6, 915E6
+#define LORA_SPREADING_FACTOR 8           // Factor de dispersión: 6-12
+
+// ============================================================================
+// DIRECCIONES LoRa (Hexadecimal)
+// ============================================================================
+// CONCENTRADOR/GATEWAY
+#define LORA_GATEWAY_ADDRESS 0xC2         // Dirección del gateway/concentrador
+
+// DISPOSITIVOS SENSORES (configura según tus dispositivos)
+#define LORA_DEVICE_D1 0xD1              // Dirección dispositivo 1
+#define LORA_DEVICE_D2 0xD2              // Dirección dispositivo 2
+#define LORA_DEVICE_D3 0xD3              // Dirección dispositivo 3
+#define LORA_DEVICE_D4 0xD4              // Dirección dispositivo 4
+
+#define LORA_BROADCAST 0xFF              // Dirección broadcast
+
+// ============================================================================
+// CONFIGURACIÓN DE SENSORES (Para nodo sensor)
+// ============================================================================
+// Pines
+#define PIN_HUMIDITY_SOIL 39             // Pin sensor humedad del suelo
+#define PIN_GAS_SENSOR 37                // Pin sensor de gas (MQ-135)
+#define PIN_TEMP_SENSOR 13               // Pin sensor temperatura (DS18B20)
+#define PIN_BATTERY 36                   // Pin lectura batería
+
+// Calibración Humedad del Suelo
+#define HUMIDITY_MIN 800                 // Lectura suelo muy húmedo
+#define HUMIDITY_MAX 4095                // Lectura suelo muy seco
+
+// Calibración Sensor de Gas
+#define GAS_MIN 300                      // Lectura mínima (aire limpio)
+#define GAS_MAX 10000                    // Lectura máxima (concentración alta)
+#define GAS_OUT_MIN 300                  // Valor de salida mínimo
+#define GAS_OUT_MAX 10000                // Valor de salida máximo
+
+// Offset de temperatura
+#define TEMP_OFFSET 0.0                  // Ajuste de calibración temperatura
+
+// ============================================================================
+// INTERVALOS DE TIEMPO
+// ============================================================================
+#define SENSOR_READ_INTERVAL 3000        // Intervalo lectura sensores (ms)
+#define RANDOM_DELAY_MAX 2000            // Delay aleatorio máximo (ms)
+
+// ============================================================================
+// DEPURACIÓN
+// ============================================================================
+#define SERIAL_DEBUG true                // Activar mensajes por Serial
+
+#endif // CONFIG_H

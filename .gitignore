@@ -1,0 +1,39 @@
+# Credenciales y configuración privada
+config.h
+credentials.h
+
+# Archivos de configuración local
+*.local
+
+# Archivos de Arduino/PlatformIO
+.pio/
+.vscode/
+.platformio/
+*.bin
+*.hex
+*.elf
+*.map
+
+# Archivos de compilación
+build/
+*.o
+*.d
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Backup files
+*.bak
+*.backup
+*_backup.*
+
+# Archivos temporales
+*.tmp
+temp/
